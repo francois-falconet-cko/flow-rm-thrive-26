@@ -147,6 +147,7 @@ function setSection(sectionKey, { initial = false } = {}) {
 
   const stage = document.getElementById("stage");
   if (stage) stage.dataset.section = sectionKey;
+  updateBrandScene();
 
   document.querySelectorAll(".acc[data-section]").forEach((acc) => {
     const open = acc.dataset.section === sectionKey;
@@ -395,6 +396,22 @@ function iconStyle(icon) {
   return `background:${icon.bg};color:${icon.color};${border}`;
 }
 
+/**
+ * Some brands (`scene`, e.g. Porsche) take over the whole preview panel with
+ * their own website chrome. Only while the brand slide is open.
+ */
+function updateBrandScene() {
+  const stage = document.getElementById("stage");
+  if (!stage) return;
+
+  const scene = SECTIONS[activeSection]?.brandThemes
+    ? activeMerchantBrand?.scene
+    : null;
+
+  if (scene) stage.dataset.brandScene = scene;
+  else delete stage.dataset.brandScene;
+}
+
 function selectMerchantBrand(brand) {
   if (!brand) return;
 
@@ -406,6 +423,8 @@ function selectMerchantBrand(brand) {
     btn.classList.toggle("is-selected", selected);
     btn.setAttribute("aria-selected", String(selected));
   });
+
+  updateBrandScene();
 
   // Remount Flow with this brand's appearance plus whatever the live
   // customization controls are set to (same payment session).
@@ -475,7 +494,15 @@ function initMerchantBrands() {
       (wordmark.small ? " is-small" : "");
     if (wordmark.font) label.style.fontFamily = wordmark.font;
     if (wordmark.color) label.style.color = wordmark.color;
-    label.textContent = wordmark.text;
+    if (wordmark.img) {
+      label.classList.add("merchant-brand-word--img");
+      const mark = document.createElement("img");
+      mark.src = wordmark.img;
+      mark.alt = wordmark.text;
+      label.appendChild(mark);
+    } else {
+      label.textContent = wordmark.text;
+    }
 
     if (wordmark.suffix) {
       const suffix = document.createElement("span");

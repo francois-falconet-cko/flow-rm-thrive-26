@@ -877,6 +877,12 @@ ul {
   white-space: nowrap;
 }
 
+.merchant-brand-word--img img {
+  display: block;
+  height: 0.62rem;
+  width: auto;
+}
+
 .merchant-brand-word.is-spaced {
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1219,6 +1225,288 @@ ul {
   border: 2px solid rgba(0, 0, 0, 0.2);
   border-top-color: #111;
   animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Brand scenes (full preview takeover, e.g. Porsche) ---------- */
+.brand-scene {
+  display: none;
+}
+
+.stage[data-brand-scene] > .stage-toolbar,
+.stage[data-brand-scene] > .stage-viewport {
+  position: relative;
+  z-index: 1;
+}
+
+.stage[data-brand-scene="porsche"] {
+  /* Room for the porsche.com-style header above the preview toggle */
+  padding-top: calc(4.75rem + clamp(1rem, 1.6vw, 1.75rem));
+  border-color: #212225;
+  background: #0e0e12;
+  overflow: hidden;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.stage[data-brand-scene="porsche"] .brand-scene--porsche {
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  color: #fbfcff;
+  pointer-events: none;
+  animation: rise-in 0.5s ease both;
+}
+
+/* Auto slideshow: crossfade + slow zoom/pan ("Ken Burns") per slide */
+.porsche-slides {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.porsche-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 1.4s ease;
+  will-change: opacity, transform;
+}
+
+.porsche-slide.is-active {
+  opacity: 1;
+  /* A bit longer than the slide, so the zoom is still moving at the fade */
+  animation: porsche-kenburns calc(var(--porsche-slide-ms, 6000ms) + 1.4s) linear both;
+}
+
+.porsche-slide:nth-child(even).is-active {
+  animation-name: porsche-kenburns-alt;
+}
+
+@keyframes porsche-kenburns {
+  from {
+    transform: scale(1.12) translate3d(1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(-1.5%, 0, 0);
+  }
+}
+
+@keyframes porsche-kenburns-alt {
+  from {
+    transform: scale(1) translate3d(-1.5%, 1%, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(1.5%, -1%, 0);
+  }
+}
+
+.porsche-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(14, 14, 18, 0.8) 0%, rgba(14, 14, 18, 0.2) 50%, rgba(14, 14, 18, 0.55) 100%),
+    linear-gradient(180deg, rgba(14, 14, 18, 0.75) 0%, rgba(14, 14, 18, 0) 40%, rgba(14, 14, 18, 0) 70%, rgba(14, 14, 18, 0.9) 100%);
+}
+
+.porsche-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 2.4vw, 2.5rem);
+  border-bottom: 1px solid rgba(251, 252, 255, 0.12);
+  background: linear-gradient(180deg, rgba(1, 2, 5, 0.6), rgba(1, 2, 5, 0));
+}
+
+.porsche-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.porsche-menu svg,
+.porsche-icons svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* The official PORSCHE wordmark (white SVG), sized like on porsche.com */
+.porsche-wordmark {
+  display: block;
+  height: clamp(0.7rem, 0.5rem + 0.42vw, 1rem);
+  width: auto;
+}
+
+.porsche-icons {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 1.25rem;
+}
+
+.porsche-hero {
+  display: none;
+}
+
+/* Top right, level with the top of the Flow panel */
+.stage[data-brand-scene="porsche"] .porsche-hero {
+  display: block;
+  order: 2;
+  flex: 0 1 26rem;
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+  color: #fbfcff;
+  animation: rise-in 0.5s ease both;
+}
+
+.porsche-eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: rgba(251, 252, 255, 0.75);
+}
+
+.porsche-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.porsche-sub {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(251, 252, 255, 0.85);
+}
+
+.porsche-title.is-swapping {
+  animation: porsche-title-in 0.8s ease both;
+}
+
+@keyframes porsche-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* One bar per slide; the active one fills over the slide duration */
+.porsche-progress {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.porsche-bar {
+  position: relative;
+  width: 2.75rem;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(251, 252, 255, 0.3);
+}
+
+.porsche-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fbfcff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.porsche-bar.is-done::after {
+  transform: scaleX(1);
+}
+
+.porsche-bar.is-active::after {
+  animation: porsche-bar-fill var(--porsche-slide-ms, 6000ms) linear both;
+}
+
+@keyframes porsche-bar-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porsche-slide.is-active,
+  .porsche-title.is-swapping {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Porsche only: Flow on the left, copy on the right, tops aligned */
+.stage[data-brand-scene="porsche"] .stage-viewport {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.stage[data-brand-scene="porsche"] .mock-web,
+.stage[data-brand-scene="porsche"] .mock-mobile {
+  order: 1;
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  justify-content: flex-start;
+}
+
+.stage[data-brand-scene="porsche"] #flowSlotDesktop {
+  justify-content: flex-start;
+}
+
+.stage[data-brand-scene="porsche"] .flow-mount {
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(14, 14, 18, 0.5);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.stage[data-brand-scene="porsche"] .preview-toggle {
+  background: rgba(14, 14, 18, 0.7);
+  border-color: rgba(251, 252, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.stage[data-brand-scene="porsche"] .preview-btn.is-active {
+  background: #fbfcff;
+  color: #010205;
+}
+
+/* Too narrow for the copy next to Flow: keep the car and Flow only */
+@media (max-width: 1280px) {
+  .stage[data-brand-scene="porsche"] .porsche-hero {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .porsche-menu,
+  .porsche-icons {
+    font-size: 0;
+    gap: 0.75rem;
+  }
 }
 
 /* ---------- Toasts ---------- */

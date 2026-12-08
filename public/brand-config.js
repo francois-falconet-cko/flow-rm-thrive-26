@@ -17,9 +17,8 @@ window.BrandConfig = (() => {
     solar: `"JetBrains Mono", ${FALLBACK_MONO}`,
     a7: `"Source Code Pro", ${FALLBACK_MONO}`,
     walle: `"Chakra Petch", ${FALLBACK_SANS}`,
-    // velvet.fr pairs RocGrotesk (display) with Work Sans (body). RocGrotesk
-    // is a licensed face, so the demo uses Work Sans throughout.
-    velvet: `"Work Sans", ${FALLBACK_SANS}`,
+    // porsche.com runs on "Porsche Next", a licensed face — Flow uses Inter,
+    // the closest free grotesk.
   };
 
   // Brand marks exported from the marketing Figma file.
@@ -448,17 +447,21 @@ window.BrandConfig = (() => {
     },
     {
       /**
-       * Velvet — France's first independent high-speed rail operator.
-       * Palette and type taken from velvet.fr: deep teal #003E40 as the
-       * primary, warm cream #F0EBE1 as the page background, orchid #EFAAFE
-       * as the accent, and generously rounded (near-pill) controls.
+       * Porsche — porsche.com/france. Dark Porsche Design System palette
+       * (#0E0E12 base, #212225 surface, #FBFCFF contrast-high) with white
+       * primary CTAs and tight 4px radii.
+       *
+       * `scene` takes over the whole preview panel (see .brand-scene--porsche
+       * in index.html / style.css) so Flow is shown as if embedded on the
+       * Porsche website. Only this brand sets it.
        */
-      id: "velvet",
-      wordmark: { text: "Velvet", font: FONTS.velvet },
-      name: "Velvet",
-      icon: { letter: "V", bg: "#003E40", color: "#EFAAFE" },
+      id: "porsche",
+      // The official PORSCHE wordmark (from porsche.com) instead of text.
+      wordmark: { text: "Porsche", img: "logos/porsche-wordmark.svg" },
+      name: "Porsche",
+      icon: { letter: "P", bg: "#0E0E12", color: "#FBFCFF", border: "#FBFCFF" },
+      scene: "porsche",
       flowOptions: {
-        // A French operator — also shows Flow localizing out of the box.
         locale: "fr-FR",
         componentOptions: {
           card: {
@@ -467,56 +470,60 @@ window.BrandConfig = (() => {
         },
       },
       appearance: {
-        "colorAction": "#003E40",
-        "colorBackground": "#F0EBE1",
-        "colorBorder": "#C9C1B2",
-        "colorDisabled": "#C9C1B2",
-        "colorError": "#D63637",
-        "colorFormBackground": "#FFFFFF",
-        "colorFormBorder": "#C9C1B2",
-        "colorInverse": "#FFFFFF",
-        "colorOutline": "#EFAAFE",
-        "colorPrimary": "#003E40",
-        "colorSecondary": "#5F6B63",
-        "colorSuccess": "#2ECC71",
+        "colorAction": "#FBFCFF",
+        // Transparent so the slideshow shows through the frosted panel
+        // around Flow (.flow-mount in style.css). Flow writes these tokens
+        // straight into CSS, so rgba values work.
+        "colorBackground": "rgba(14, 14, 18, 0)",
+        // No outline around Flow on the Porsche scene (outer accordion border)
+        "colorBorder": "rgba(64, 64, 68, 0)",
+        "colorDisabled": "#535457",
+        "colorError": "#FC4040",
+        "colorFormBackground": "rgba(33, 34, 37, 0.7)",
+        "colorFormBorder": "#535457",
+        "colorInverse": "#010205",
+        "colorOutline": "#88898C",
+        "colorPrimary": "#FBFCFF",
+        "colorSecondary": "#88898C",
+        "colorSuccess": "#09D087",
         "button": {
-          "fontFamily": "Work Sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
           "fontSize": "16px",
-          "fontWeight": 700,
-          "letterSpacing": "0.02em",
+          "fontWeight": 600,
+          "letterSpacing": "0px",
           "lineHeight": "24px"
         },
         "footnote": {
-          "fontFamily": "Work Sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
           "fontSize": "14px",
           "fontWeight": 400,
           "letterSpacing": "0px",
           "lineHeight": "20px"
         },
         "input": {
-          "fontFamily": "Work Sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
           "fontSize": "16px",
           "fontWeight": 400,
           "letterSpacing": "0px",
           "lineHeight": "24px"
         },
         "label": {
-          "fontFamily": "Work Sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
           "fontSize": "14px",
           "fontWeight": 500,
           "letterSpacing": "0px",
           "lineHeight": "20px"
         },
         "subheading": {
-          "fontFamily": "Work Sans, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif",
           "fontSize": "16px",
           "fontWeight": 600,
           "letterSpacing": "0px",
           "lineHeight": "24px"
         },
         "borderRadius": [
-          "20px",
-          "20px"
+          "4px",
+          "4px"
         ],
       },
     },
@@ -526,7 +533,7 @@ window.BrandConfig = (() => {
 
   // Order the theme picker renders in (marketing deck order)
   const DISPLAY_ORDER = [
-    "velvet",
+    "porsche",
     "travelme",
     "walle",
     "go-deliver",
